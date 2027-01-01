@@ -6,12 +6,14 @@
   --line: #dfe3e8;
   --line-strong: #c9ced6;
   --ink: #17191e;
-  --ink-2: #646b78;
-  --ink-3: #9aa1ad;
+  --ink-2: #545b67;
+  --ink-3: #6f7683;
   --accent: #3457d5;
   --accent-soft: rgba(52, 87, 213, 0.12);
   --up: #1e9e5a;
   --warn: #c98a10;
+  /* 경고 글자용: 점·테두리의 warn 은 흰 바탕에서 글자로 읽기엔 옅다 */
+  --warn-ink: #96650a;
   --danger: #d64541;
   --danger-soft: rgba(214, 69, 65, 0.1);
   --tile: #ffffff;
@@ -47,7 +49,8 @@
   --role-routing-soft: rgba(194, 65, 12, 0.09);
 
   --font: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* 한글은 JetBrains Mono 에 없어 Pretendard 로 (빠지면 안내 문구·"+10초" 가 시스템 글꼴로 바뀐다) */
+  --mono: "JetBrains Mono", "Pretendard Variable", Pretendard, ui-monospace, "SF Mono", Menlo, monospace;
   --radius: 8px;
   --topbar-h: 44px;
   --palette-w: 140px;
@@ -60,12 +63,13 @@
   --line: #30353e;
   --line-strong: #3d434e;
   --ink: #e8eaee;
-  --ink-2: #9aa1ad;
-  --ink-3: #6b7280;
+  --ink-2: #aeb5c0;
+  --ink-3: #8a92a0;
   --accent: #7a93ff;
   --accent-soft: rgba(122, 147, 255, 0.16);
   --up: #3ccf7a;
   --warn: #e0a526;
+  --warn-ink: #e0a526;
   --danger: #f0605c;
   --danger-soft: rgba(240, 96, 92, 0.14);
   --tile: #262a32;
@@ -674,7 +678,7 @@ select.btn.example {
   font-family: var(--font);
   font-size: 11px;
   text-anchor: middle;
-  fill: var(--warn);
+  fill: var(--warn-ink);
   pointer-events: none;
 }
 .device .status.muted {
@@ -1573,7 +1577,7 @@ select.btn.example {
 }
 /* 구성 검사 배지 (타일 왼쪽 위) */
 .lint-badge circle {
-  fill: var(--warn);
+  fill: var(--warn-ink);
   stroke: var(--canvas);
   stroke-width: 2;
 }
@@ -1819,6 +1823,10 @@ select.btn.example {
   gap: 12px;
   padding: 4px 0 8px;
   cursor: pointer;
+}
+/* 설명 글 다음에 오는 토글은 띄운다 (설명이 위 항목 것인지 아래 것인지 헷갈리지 않게) */
+.note + .toggle-row {
+  margin-top: 8px;
 }
 /* 토글 옆 부연 설명은 라벨 아래 작은 줄로 (한 줄에 붙이면 토글 밑으로 감긴다) */
 .toggle-row small {
@@ -2486,7 +2494,7 @@ select.btn.example {
   color: var(--ink);
 }
 .summary-line.warn {
-  color: var(--warn);
+  color: var(--warn-ink);
 }
 .summary-badges {
   display: flex;
